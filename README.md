@@ -108,10 +108,10 @@ kxbuild run MarkNote.xcodeproj --json
 
 | 集 | 内容 | 新建 | 改动 |
 | --- | --- | --- | --- |
-| 01 | 用 WKWebView 模板新建项目，网页写出笔记界面 | `www/style.css`、`www/js/markdown.js`、`www/vendor/` | `www/index.html`；删掉模板的 `www/app.js` |
-| 02 | JSBridge：网页调用原生保存笔记 | `Bridge/Bridge.swift`、`Bridge/BridgeError.swift`、`Bridge/NativeActions.swift`、`Services/NoteStore.swift`、`www/js/bridge.js`、`www/js/app.js` | `WebViewController.swift` 注册桥 |
-| 03 | 原生能力：导出 PDF、分享和打开链接 | `Services/PDFExporter.swift` | `NativeActions.swift` 加 `pdf.export`、`share`、`haptic`；`WebViewController.swift` 拦截链接、实现 `alert` 和 `confirm` |
-| 04 | 让网页用起来像原生 | `Tests/` | `style.css` 深色模式和打印样式；`WebViewController.swift` 关掉缩放、回弹，处理键盘；`app.js` 任务勾选、目录、字号 |
+| 01 | 用 WKWebView 模板新建项目，网页写出笔记界面 | `www/style.css`、`www/js/markdown.js`、`www/vendor/` | `www/index.html`；删掉模板的 `www/app.js`，原生代码不动 |
+| 02 | JSBridge：网页调用原生保存笔记 | `Bridge/Bridge.swift`、`Bridge/BridgeError.swift`、`Bridge/NativeActions.swift`、`Services/NoteStore.swift`、`www/js/bridge.js`、`www/js/app.js` | `WebViewController.swift` 注册桥、实现 `alert` 和 `confirm`（删除前确认）、退到后台前通知网页保存 |
+| 03 | 原生能力：导出 PDF、分享和打开链接 | `Services/PDFExporter.swift` | `NativeActions.swift` 加 `pdf.export`、`share`、`haptic`；`WebViewController.swift` 拦截外部链接；`style.css` 加打印样式 |
+| 04 | 让网页用起来像原生 | `Tests/` | `style.css` 深色模式、复选框、目录面板；`WebViewController.swift` 关掉左滑返回、长按预览、整页滚动和回弹，处理键盘；`app.js` 任务勾选、目录、字号；`NativeActions.swift` 加 `settings.*`；`markdown.js` 加 `toggleTask` |
 | 05 | 在 Windows 上调试网页，系列回顾 | `Bridge/ConsoleForwarder.swift` | `WebViewController.swift` 在 Debug 版本里装上日志转发 |
 
 ## 验证
