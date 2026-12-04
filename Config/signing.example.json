@@ -1,0 +1,30 @@
+[
+  {
+    "op": "set",
+    "owner": "MarkNote",
+    "config": "Debug",
+    "key": "PRODUCT_BUNDLE_IDENTIFIER",
+    "value": "com.example.marknote"
+  },
+  {
+    "op": "set",
+    "owner": "MarkNote",
+    "config": "Release",
+    "key": "PRODUCT_BUNDLE_IDENTIFIER",
+    "value": "com.example.marknote"
+  },
+  {
+    "op": "set",
+    "owner": "MarkNote",
+    "config": "Debug",
+    "key": "DEVELOPMENT_TEAM",
+    "value": "YOUR_TEAM_ID"
+  },
+  {
+    "op": "set",
+    "owner": "MarkNote",
+    "config": "Release",
+    "key": "DEVELOPMENT_TEAM",
+    "value": "YOUR_TEAM_ID"
+  }
+]

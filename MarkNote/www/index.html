@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <!-- 不许双指缩放：App 里的网页要像原生界面一样，大小固定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>速记本</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 笔记列表 -->
+  <section id="list-view" class="view">
+    <header class="bar">
+      <span></span>
+      <h1>速记本</h1>
+      <button id="new-note" class="bar-button">新建</button>
+    </header>
+    <ul id="note-list" class="note-list"></ul>
+    <p id="empty" class="empty" hidden>还没有笔记，点右上角“新建”</p>
+  </section>
+
+  <!-- 笔记页：编辑 / 预览 -->
+  <section id="note-view" class="view" hidden>
+    <header class="bar">
+      <button id="back" class="bar-button">‹ 笔记</button>
+      <div class="segmented">
+        <button id="tab-edit" class="on">编辑</button>
+        <button id="tab-preview">预览</button>
+      </div>
+      <button id="delete" class="bar-button danger">删除</button>
+    </header>
+    <textarea id="editor" aria-label="正文" placeholder="# 标题&#10;&#10;在这里写 Markdown"
+              autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+    <article id="preview" class="markdown" hidden></article>
+    <footer id="tools" class="tools" hidden>
+      <button id="toc-button">目录</button>
+      <button id="smaller" aria-label="字小一点">A−</button>
+      <button id="larger" aria-label="字大一点">A+</button>
+      <button id="export">导出 PDF</button>
+    </footer>
+  </section>
+
+  <!-- 目录 -->
+  <div id="toc" class="sheet" hidden>
+    <div class="sheet-panel">
+      <header class="sheet-bar"><h2>目录</h2><button id="toc-close" class="bar-button">完成</button></header>
+      <ul id="toc-list"></ul>
+    </div>
+  </div>
+
+  <script src="vendor/marked.umd.js"></script>
+  <script src="js/bridge.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
