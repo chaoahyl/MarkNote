@@ -57,6 +57,7 @@ html, body {
 }
 .bar h1 { margin: 0; font-size: 17px; font-weight: 600; }
 .bar > :last-child { justify-self: end; }
+.bar > :first-child { justify-self: start; }   /* 左边的按钮靠左 */
 button {
   font: inherit;
   color: var(--tint);
@@ -65,6 +66,10 @@ button {
   padding: 8px;
 }
 .bar-button.danger { color: var(--danger); }
+/* 图标是字体里的字：颜色跟着按钮的文字颜色走，深色模式自动变色 */
+.f7-icons { font-size: 24px; }
+/* 返回按钮：左箭头 + 上一页的名字，和系统的一样 */
+.bar-button.back { display: flex; align-items: center; gap: 2px; padding-left: 0; }
 button:active { opacity: 0.4; }
 
 .segmented {
@@ -158,6 +163,9 @@ button:active { opacity: 0.4; }
   border-top: 0.5px solid var(--line);
   flex: none;
 }
+/* 字号按钮：一小一大两个 Aa */
+.tools .small .f7-icons { font-size: 17px; }
+.tools .large .f7-icons { font-size: 26px; }
 
 /* 目录：从下面升起的面板 */
 .sheet { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: flex-end; }

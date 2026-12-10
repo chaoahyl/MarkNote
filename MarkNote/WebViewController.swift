@@ -13,7 +13,7 @@ import SafariServices
 ///
 /// 网页 → 原生：网页里 `await native.call("notes.list")`，由 Bridge 分发（功能在 NativeActions.swift 里注册）。
 /// 原生 → 网页：`callJS("onNativeEvent", ["type": ...])`。
-class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
+class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, UIScrollViewDelegate {
 
     var webView: WKWebView!
     let bridge = Bridge()
@@ -46,6 +46,8 @@ class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
         // 整页不滚动、不回弹，滚动只发生在网页里的列表和预览区域。
         webView.scrollView.isScrollEnabled = false
         webView.scrollView.bounces = false
+        // 键盘弹出时 WebKit 还会自己把整页往上推，交给代理推回去（见 scrollViewDidScroll）。
+        webView.scrollView.delegate = self
         // 网页加载完之前透出原生背景色，深色模式下打开时不会先闪一下白。
         webView.isOpaque = false
         webView.backgroundColor = .systemBackground
@@ -110,6 +112,14 @@ class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
         guard let data = try? JSONSerialization.data(withJSONObject: payload),
               let json = String(data: data, encoding: .utf8) else { return }
         webView.evaluateJavaScript("window.\(function) && window.\(function)(\(json))")
+    }
+
+    // MARK: - UIScrollViewDelegate
+
+    /// 整页永远停在最上面：键盘弹出时 WebKit 会把整页往上推来露出输入框，标题栏就被顶出了屏幕。
+    /// 网页已经按键盘高度变矮，输入框本来就在键盘上面，这里把整页推回去。
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        if scrollView.contentOffset != .zero { scrollView.contentOffset = .zero }
     }
 
     // MARK: - WKNavigationDelegate

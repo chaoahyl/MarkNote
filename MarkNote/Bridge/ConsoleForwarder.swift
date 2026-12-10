@@ -15,9 +15,15 @@ final class ConsoleForwarder: NSObject, WKScriptMessageHandler {
     static let name = "console"
     private static let log = Logger(subsystem: "so.phonegame.marknote", category: "网页")
 
-    private static let script = """
+    // #"""…"""#：原始字符串，里面的反斜杠原样交给 JavaScript（正则表达式要用）
+    private static let script = #"""
     (function () {
-      const text = value => value instanceof Error ? value.message
+      // 错误对象：名字、说明，再从调用栈里找出第一个有行号的位置，比如 app.js:165:9
+      const where = error => {
+        const found = /([^/\s]+):(\d+):\d+$/m.exec(error.stack || '');
+        return found ? `（${found[1]} 第 ${found[2]} 行）` : '';
+      };
+      const text = value => value instanceof Error ? `${value.name}: ${value.message}${where(value)}`
         : typeof value === 'string' ? value : JSON.stringify(value);
       const send = (level, values) =>
         window.webkit.messageHandlers.console.postMessage({ level, text: values.map(text).join(' ') });
@@ -25,13 +31,12 @@ final class ConsoleForwarder: NSObject, WKScriptMessageHandler {
         const original = console[level];
         console[level] = function (...values) { send(level, values); original.apply(console, values); };
       }
-      window.addEventListener('error', event => {
-        const file = (event.filename || '').split('/').pop();
-        send('error', [`${event.message}（${file} 第 ${event.lineno} 行）`]);
-      });
+      // 没人接住的错误。页面从 file:// 加载，别的文件里抛出的错误在这里只剩一句 Script error.，
+      // 所以 app.js 用 safe() 包住按钮的处理函数，在 catch 里 console.error(error)，把错误对象本身交过来。
+      window.addEventListener('error', event => send('error', [event.error || event.message]));
       window.addEventListener('unhandledrejection', event => send('error', ['没有处理的 Promise 错误：', event.reason]));
     })();
-    """
+    """#
 
     static func install(on contentController: WKUserContentController) {
         contentController.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentStart, forMainFrameOnly: true))

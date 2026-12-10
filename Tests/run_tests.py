@@ -34,7 +34,8 @@ def kxbuild_header_args(swift, temporary):
     headers.mkdir()
     for folder in renamed:
         (headers / folder.name[:-4]).symlink_to(folder, target_is_directory=True)
-    return ["-Xcc", f"-I{headers}"]
+    # -w：不显示这些工具链头文件自己的 C 警告（和速记本的代码无关）
+    return ["-Xcc", f"-I{headers}", "-Xcc", "-w"]
 
 
 def run_swift(root):

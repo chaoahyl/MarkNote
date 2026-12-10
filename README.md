@@ -39,6 +39,8 @@
 
 `www/vendor/marked.umd.js` 是 [marked](https://github.com/markedjs/marked) 18.4.0（MIT 许可，见同目录的 `marked.LICENSE.txt`），用来把 Markdown 转成 HTML。直接放进 App，不需要联网。
 
+`www/vendor/framework7-icons/` 是 [Framework7 Icons](https://github.com/framework7io/framework7-icons) 5.0.5（MIT 许可，见同目录的 `LICENSE`），iOS 风格的图标字体，按钮上的图标都来自它。只带了 woff2 字体和一个精简的样式表，也不需要联网。
+
 工程用 KXBuild 的「iOS 应用（WKWebView 套壳 / H5）」模板新建，去掉了模板的 `www/app.js`。显示名、开发语言（简体中文）和只支持竖屏由构建设置生成。
 
 ## 开发环境与个人配置
@@ -95,7 +97,7 @@ kxbuild run MarkNote.xcodeproj --json
 | `MarkNote/Bridge` | 网页和原生之间的桥 `Bridge`、原生功能注册 `NativeActions`、错误类型 `BridgeError`、网页日志转发 `ConsoleForwarder` |
 | `MarkNote/Services` | 笔记的本地读写 `NoteStore`、PDF 导出 `PDFExporter` |
 | `MarkNote/www` | 网页：`index.html`、`style.css`；`js/bridge.js` 调用原生，`js/markdown.js` 渲染 Markdown 和勾选任务，`js/app.js` 是界面逻辑 |
-| `MarkNote/www/vendor` | marked |
+| `MarkNote/www/vendor` | marked、Framework7 Icons |
 | `Tests` | 笔记存储和 Markdown 的测试 |
 
 `MarkNote` 是同步文件夹，新增的文件会自动纳入 target，`www` 整个文件夹原样打进 App。测试代码在 target 之外。
@@ -111,7 +113,7 @@ kxbuild run MarkNote.xcodeproj --json
 | 01 | 用 WKWebView 模板新建项目，网页写出笔记界面 | `www/style.css`、`www/js/markdown.js`、`www/vendor/` | `www/index.html`；删掉模板的 `www/app.js`，原生代码不动 |
 | 02 | JSBridge：网页调用原生保存笔记 | `Bridge/Bridge.swift`、`Bridge/BridgeError.swift`、`Bridge/NativeActions.swift`、`Services/NoteStore.swift`、`www/js/bridge.js`、`www/js/app.js` | `WebViewController.swift` 注册桥、实现 `alert` 和 `confirm`（删除前确认）、退到后台前通知网页保存 |
 | 03 | 原生能力：导出 PDF、分享和打开链接 | `Services/PDFExporter.swift` | `NativeActions.swift` 加 `pdf.export`、`share`、`haptic`；`WebViewController.swift` 拦截外部链接；`style.css` 加打印样式 |
-| 04 | 让网页用起来像原生 | `Tests/` | `style.css` 深色模式、复选框、目录面板；`WebViewController.swift` 关掉左滑返回、长按预览、整页滚动和回弹，处理键盘；`app.js` 任务勾选、目录、字号；`NativeActions.swift` 加 `settings.*`；`markdown.js` 加 `toggleTask` |
+| 04 | 让网页用起来像原生 | `Tests/`、`www/vendor/framework7-icons/` | `index.html` 按钮换成图标；`style.css` 深色模式、复选框、目录面板；`WebViewController.swift` 关掉左滑返回、长按预览、整页滚动和回弹，处理键盘；`app.js` 任务勾选、目录、字号；`NativeActions.swift` 加 `settings.*`；`markdown.js` 加 `toggleTask` |
 | 05 | 在 Windows 上调试网页，系列回顾 | `Bridge/ConsoleForwarder.swift` | `WebViewController.swift` 在 Debug 版本里装上日志转发 |
 
 ## 验证

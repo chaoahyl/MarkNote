@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>速记本</title>
+  <!-- 图标字体 Framework7 Icons，和 marked 一样放在 vendor 里，不用联网 -->
+  <link rel="stylesheet" href="vendor/framework7-icons/framework7-icons.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +16,7 @@
     <header class="bar">
       <span></span>
       <h1>速记本</h1>
-      <button id="new-note" class="bar-button">新建</button>
+      <button id="new-note" class="bar-button" aria-label="新建"><i class="f7-icons" aria-hidden="true">square_pencil</i></button>
     </header>
     <ul id="note-list" class="note-list"></ul>
     <p id="empty" class="empty" hidden>还没有笔记，点右上角“新建”</p>
@@ -23,21 +25,22 @@
   <!-- 笔记页：编辑 / 预览 -->
   <section id="note-view" class="view" hidden>
     <header class="bar">
-      <button id="back" class="bar-button">‹ 笔记</button>
+      <button id="back" class="bar-button back"><i class="f7-icons" aria-hidden="true">chevron_left</i>笔记</button>
       <div class="segmented">
         <button id="tab-edit" class="on">编辑</button>
         <button id="tab-preview">预览</button>
       </div>
-      <button id="delete" class="bar-button danger">删除</button>
+      <button id="delete" class="bar-button danger" aria-label="删除"><i class="f7-icons" aria-hidden="true">trash</i></button>
     </header>
     <textarea id="editor" aria-label="正文" placeholder="# 标题&#10;&#10;在这里写 Markdown"
               autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
     <article id="preview" class="markdown" hidden></article>
     <footer id="tools" class="tools" hidden>
-      <button id="toc-button">目录</button>
-      <button id="smaller" aria-label="字小一点">A−</button>
-      <button id="larger" aria-label="字大一点">A+</button>
-      <button id="export">导出 PDF</button>
+      <!-- 只有图标的按钮：aria-label 是读屏念的名字 -->
+      <button id="toc-button" aria-label="目录"><i class="f7-icons" aria-hidden="true">list_bullet</i></button>
+      <button id="smaller" class="small" aria-label="字小一点"><i class="f7-icons" aria-hidden="true">textformat</i></button>
+      <button id="larger" class="large" aria-label="字大一点"><i class="f7-icons" aria-hidden="true">textformat</i></button>
+      <button id="export" aria-label="导出 PDF"><i class="f7-icons" aria-hidden="true">square_arrow_up</i></button>
     </footer>
   </section>
 
