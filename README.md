@@ -114,7 +114,7 @@ kxbuild run MarkNote.xcodeproj --json
 | 02 | JSBridge：网页调用原生保存笔记 | `Bridge/Bridge.swift`、`Bridge/BridgeError.swift`、`Bridge/NativeActions.swift`、`Services/NoteStore.swift`、`www/js/bridge.js`、`www/js/app.js` | `WebViewController.swift` 注册桥、实现 `alert` 和 `confirm`（删除前确认）、退到后台前通知网页保存 |
 | 03 | 原生能力：导出 PDF、分享和打开链接 | `Services/PDFExporter.swift` | `NativeActions.swift` 加 `pdf.export`、`share`、`haptic`；`WebViewController.swift` 拦截外部链接；`style.css` 加打印样式 |
 | 04 | 让网页用起来像原生 | `Tests/`、`www/vendor/framework7-icons/` | `index.html` 按钮换成图标；`style.css` 深色模式、复选框、目录面板；`WebViewController.swift` 关掉左滑返回、长按预览、整页滚动和回弹，处理键盘；`app.js` 任务勾选、目录、字号；`NativeActions.swift` 加 `settings.*`；`markdown.js` 加 `toggleTask` |
-| 05 | 在 Windows 上调试网页，系列回顾 | `Bridge/ConsoleForwarder.swift` | `WebViewController.swift` 在 Debug 版本里装上日志转发 |
+| 05 | 在 Windows 上调试网页，换图标，系列回顾 | `Bridge/ConsoleForwarder.swift` | `WebViewController.swift` 在 Debug 版本里装上日志转发；右键根目录的 `MarkNote-AppIcon-1024.png` 选「KXBuild：用图片设为应用图标」，写进 `Assets.xcassets/AppIcon.appiconset` |
 
 ## 验证
 
