@@ -1,5 +1,7 @@
 # 测试
 
+简体中文 | [English](README.en.md)
+
 不构建、安装或启动 iOS App。
 
 ```powershell
@@ -27,6 +29,6 @@ python Tests/run_tests.py --wsl Ubuntu   # 在 Windows 上，转到 WSL 里跑
 
 界面、键盘、PDF、分享和链接需要在真机上验证。
 
-## KXBuild 工具链的头文件目录
+## KXApp 工具链的头文件目录
 
-KXBuild 的 Linux Swift 工具链把 `os`、`dispatch` 等头文件目录改名为 `os_org`、`dispatch_org`（编 iOS App 时改用苹果 SDK 的头文件）。在 Linux / WSL 上运行时，脚本会发现这些 `*_org` 目录，在本次测试的临时目录里建好同名软链接并自动加上 `-Xcc -I`，不修改工具链原文件。其他 Swift 工具链没有这些目录，脚本不做任何处理。
+KXApp 的 Linux Swift 工具链把 `os`、`dispatch` 等头文件目录改名为 `os_org`、`dispatch_org`（编 iOS App 时改用苹果 SDK 的头文件）。在 Linux / WSL 上运行时，脚本会发现这些 `*_org` 目录，在本次测试的临时目录里建好同名软链接并自动加上 `-Xcc -I`，不修改工具链原文件。其他 Swift 工具链没有这些目录，脚本不做任何处理。

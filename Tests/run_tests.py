@@ -17,8 +17,8 @@ import sys
 import tempfile
 
 
-def kxbuild_header_args(swift, temporary):
-    """KXBuild 的 Swift 工具链把 os、dispatch 这些 Linux C 模块目录改名成 os_org、dispatch_org，
+def kxapp_header_args(swift, temporary):
+    """KXApp 的 Swift 工具链把 os、dispatch 这些 Linux C 模块目录改名成 os_org、dispatch_org，
     好让 iOS 构建用 Apple SDK 的头文件。Linux 上的 Foundation 还要用它们，在临时目录里链回原名。"""
     if not sys.platform.startswith("linux"):
         return []
@@ -49,7 +49,7 @@ def run_swift(root):
         path = Path(temporary) / "main.swift"
         path.write_text("import Foundation\n" + source, encoding="utf-8")
         print("── 原生：NoteStore", flush=True)
-        return subprocess.call([swift, *kxbuild_header_args(swift, temporary), str(path)])
+        return subprocess.call([swift, *kxapp_header_args(swift, temporary), str(path)])
 
 
 def run_node(root):

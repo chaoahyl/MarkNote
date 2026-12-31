@@ -48,7 +48,7 @@ test('笔记里写的 HTML 不执行，只显示成文字', () => {
 });
 
 test('链接：http 保留，javascript: 只留文字', () => {
-  assert.match(render('[官网](https://www.kxbuild.net)'), /<a href="https:\/\/www.kxbuild.net">官网<\/a>/);
+  assert.match(render('[官网](https://www.kxapp.com)'), /<a href="https:\/\/www.kxapp.com">官网<\/a>/);
   const bad = render('[点我](javascript:alert(1))');
   assert.ok(!bad.includes('<a') && bad.includes('点我'));
 });

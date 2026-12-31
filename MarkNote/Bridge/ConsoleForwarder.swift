@@ -10,7 +10,7 @@ import os
 ///
 /// Windows 上没有 Safari 的网页检查器，看不到网页的 console。这里在页面加载前注入一段脚本，
 /// 把 console.log / warn / error 和没接住的错误转给原生，写进系统日志，
-/// 就能在 VS Code 里、或者 `kxbuild run --wait-logs` 的输出里和原生日志一起看到。只在 Debug 版本里装。
+/// 就能在 VS Code 里、或者 `kxapp run --wait-logs` 的输出里和原生日志一起看到。只在 Debug 版本里装。
 final class ConsoleForwarder: NSObject, WKScriptMessageHandler {
     static let name = "console"
     private static let log = Logger(subsystem: "so.phonegame.marknote", category: "网页")

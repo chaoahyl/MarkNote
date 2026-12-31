@@ -18,7 +18,7 @@ __pycache__/
 *.py[cod]
 *.log
 
-# kxbuild signing material (keep certificates out of version control)
+# kxapp signing material (keep certificates out of version control)
 keychain/
 *.p12
 *.pfx
