@@ -106,7 +106,10 @@ Running on a device needs your own trusted iPhone and a development signature.
 
 ## Video tutorial
 
-This project comes with a 5-part video series that builds the app step by step with KXApp, from a new project to the finished app.
+This project comes with a 5-part video series that builds the app step by step with KXApp, from a new project to the finished app. Part 1:
+
+- YouTube (English voice-over): <https://youtu.be/iybrim7MXZ0>
+- Bilibili (Chinese): <https://www.bilibili.com/video/BV1j9CLzeEAX>
 
 The repository contains the final version. This table shows which files each part adds or changes:
 

@@ -106,7 +106,10 @@ kxapp run MarkNote.xcodeproj --json
 
 ## 视频教程
 
-这个项目配有 B 站视频系列「速记本实战」（5 集），一步一步用 KXApp 从新建项目做到完成。
+这个项目配有视频系列「速记本实战」（5 集），一步一步用 KXApp 从新建项目做到完成。第 1 集：
+
+- B 站：<https://www.bilibili.com/video/BV1j9CLzeEAX>
+- YouTube（英文配音）：<https://youtu.be/iybrim7MXZ0>
 
 仓库里是最终版本。跟着视频做的时候，可以按下表找到每一集新建或改动的文件：
 
