@@ -121,3 +121,7 @@ The repository contains the final version. This table shows which files each par
 ## Tests
 
 The tests run with Swift and Node.js on Linux / WSL, without building the app. See [Tests/README.en.md](Tests/README.en.md).
+
+## License
+
+[MIT](LICENSE)

@@ -121,3 +121,7 @@ kxapp run MarkNote.xcodeproj --json
 ## 验证
 
 测试不构建 App，在 Linux / WSL 上用 Swift 和 Node.js 运行，见 [Tests/README.md](Tests/README.md)。
+
+## 许可证
+
+[MIT](LICENSE)
